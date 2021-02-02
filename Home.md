@@ -9,3 +9,7 @@ ts decorators
 
 - https://blog.logrocket.com/a-practical-guide-to-typescript-decorators/
 - https://codeburst.io/decorate-your-code-with-typescript-decorators-5be4a4ffecb4
+
+play
+
+- https://typescript-play.js.org/
