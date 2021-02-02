@@ -23,7 +23,7 @@ declare type ParameterDecorator = (target: Object, propertyKey: string | symbol,
 
 实现写法
 
-```
+```ts
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
