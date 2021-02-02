@@ -9,6 +9,60 @@ ts decorators
 
 - https://blog.logrocket.com/a-practical-guide-to-typescript-decorators/
 - https://codeburst.io/decorate-your-code-with-typescript-decorators-5be4a4ffecb4
+- https://github.com/lawler61/blog/blob/master/server/ts-decorator/index.md
+
+
+核心定义 https://www.typescriptlang.org/docs/handbook/decorators.html#metadata
+
+```ts
+declare type ClassDecorator = <TFunction extends Function>(target: TFunction) => TFunction | void;
+declare type PropertyDecorator = (target: Object, propertyKey: string | symbol) => void;
+declare type MethodDecorator = <T>(target: Object, propertyKey: string | symbol, descriptor: TypedPropertyDescriptor<T>) => TypedPropertyDescriptor<T> | void;
+declare type ParameterDecorator = (target: Object, propertyKey: string | symbol, parameterIndex: number) => void;
+```
+
+实现写法
+
+```
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+@DisplayName("A special test case")
+class DisplayNameDemo {
+
+    @Test
+    @DisplayName("Custom test name containing spaces")
+    void testWithDisplayNameContainingSpaces() {
+    }
+
+    @Test
+    @DisplayName("╯°□°）╯")
+    void testWithDisplayNameContainingSpecialCharacters() {
+    }
+
+    @Test
+    @DisplayName("😱")
+    void testWithDisplayNameContainingEmoji() {
+    }
+
+}
+```
+
+这里的DisplayName既可以放在class上，也可以放到property上。为了研究这个问题，参考typeorm的index写法，确认可行性，继而查找 https://github.com/typeorm/typeorm/blob/master/src/decorator/Index.ts#L58。
+
+最终精简代码。
+
+```ts
+export function DisplayName(message: string): ClassDecorator & PropertyDecorator {
+    console.dir(message)
+    return function (clsOrObject: Function|Object, propertyName?: string | symbol) {
+        console.dir(clsOrObject)
+        console.dir(propertyName)
+    }
+}
+```
+
+
 
 play
 
