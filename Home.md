@@ -67,3 +67,11 @@ export function DisplayName(message: string): ClassDecorator & PropertyDecorator
 play
 
 - https://typescript-play.js.org/
+
+
+## 经历
+
+- 最早设想是jest，很长一段没有动力
+- 研究发现uvu更简单，于是用uvu玩了一下。实现了基本的@Test
+- 遇到@DisplayName()同时可以在method和class上使用的问题，参考typeorm搞定，@Disabled同样原理
+- 实现@BeforeAll的时候，发现对象没有实例化，于是各种bind和call，搞定
