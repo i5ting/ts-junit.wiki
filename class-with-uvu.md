@@ -1,6 +1,6 @@
+test case
 
-
-```
+```ts
 // tests/demo.js
 import { suite } from 'uvu'
 import * as assert from 'uvu/assert'
@@ -21,4 +21,18 @@ const obj = new MyFirstJUnitJupiterTests()
 test('aa', obj.a.bind(obj))
 
 test.run();
+```
+
+执行结果
+
+```ts
+$ ts tests/uvu.ts
+ test  MyFirstJUnitJupiterTests { abc: 1 }
+•   (1 / 1)
+
+  Total:     1
+  Passed:    1
+  Skipped:   0
+  Duration:  2.43ms
+
 ```
