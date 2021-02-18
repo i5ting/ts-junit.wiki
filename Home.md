@@ -10,6 +10,7 @@ ts decorators
 - https://blog.logrocket.com/a-practical-guide-to-typescript-decorators/
 - https://codeburst.io/decorate-your-code-with-typescript-decorators-5be4a4ffecb4
 - https://github.com/lawler61/blog/blob/master/server/ts-decorator/index.md
+- https://spin.atomicobject.com/2017/04/24/typescript-modular-typesafe-metadata/
 
 
 核心定义 https://www.typescriptlang.org/docs/handbook/decorators.html#metadata
