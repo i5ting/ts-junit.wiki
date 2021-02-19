@@ -77,7 +77,7 @@ play
 - 遇到@DisplayName()同时可以在method和class上使用的问题，参考typeorm搞定，@Disabled同样原理
 - 实现@BeforeAll的时候，发现对象没有实例化，于是各种bind和call，搞定
 - 搞定申明周期的Before和After、BeforeEach和AfterEach
-- 对于装饰器用法我是不满意的。魔改一下require-dir，稍后去提pr。深度优先便利，将对象打平
+- 对于装饰器用法我是不满意的。魔改一下require-dir，稍后去提pr。深度优先便利，将对象打平。这种思路和daruk，typeorm都不一样，但更好用。
 
 ```
     import { flatten } from './flatten'
