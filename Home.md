@@ -77,3 +77,34 @@ play
 - 遇到@DisplayName()同时可以在method和class上使用的问题，参考typeorm搞定，@Disabled同样原理
 - 实现@BeforeAll的时候，发现对象没有实例化，于是各种bind和call，搞定
 - 搞定申明周期的Before和After、BeforeEach和AfterEach
+- 对于装饰器用法我是不满意的。魔改一下require-dir，稍后去提pr。深度优先便利，将对象打平
+
+```
+    import { flatten } from './flatten'
+    var requireDir = require('./require');
+
+    var Classes = requireDir(dir, {
+        recurse: true,
+        extensions: ['.ts'],
+        require: function (r, abs, folder) {
+            var Clazz = r;
+            var obj = new Clazz.default()
+
+            //此处去加载装饰器
+            const data = require('../index').data()
+
+            //此处清空装饰器示例的data
+            require('../index').emptydata()
+
+            //此处去包装数据结构
+            var obj = new Clazz.default()
+            obj.__data = data
+            var clz_name = obj.constructor.name
+            return { clz_name, obj }
+        }
+    })
+
+    let nodeList = flatten(Classes);
+
+    console.log(nodeList);
+```
