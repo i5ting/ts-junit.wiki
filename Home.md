@@ -108,3 +108,4 @@ play
 
     console.log(nodeList);
 ```
+- https://github.com/SamVerschueren/tsd# Check TypeScript type definitions 留观
